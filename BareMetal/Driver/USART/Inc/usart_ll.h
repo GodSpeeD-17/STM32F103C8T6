@@ -102,9 +102,9 @@ extern "C" {
  * - `CR2`
  * - `CR3`
  * @returns Pointer to the selected USART register `.REG` image.
- * @note Thin USART LL alias over @ref `REGOPS_REG`.
+ * @note Thin USART LL alias over @ref `UTILS_REG_REG`.
  */
-#define LL_USART_REG(_USARTX, _REG)				REGOPS_REG((_USARTX), _REG)
+#define LL_USART_REG(_USARTX, _REG)				UTILS_REG_REG((_USARTX), _REG)
 
 /**
  * @brief Reads one USART register image by register pointer
@@ -119,7 +119,7 @@ __STATIC_FORCEINLINE reg LL_USART_ReadRegister(const _IO* const pRegister)
 	// Local Variable
 	reg regImage = 0x00000000UL;
 	//! Read the full 32-bit register image into caller-owned storage.
-	(void) RegOps_Read(pRegister, &regImage);
+	regImage = *pRegister;
 	//! Return the full 32-bit register image to the caller.
 	return regImage;
 }
@@ -138,7 +138,7 @@ __STATIC_FORCEINLINE reg LL_USART_ReadRegister(const _IO* const pRegister)
 __STATIC_FORCEINLINE void LL_USART_WriteRegister(_IO* const pRegister, const reg regImage)
 {
 	//! Forward the complete image without adding register-specific policy.
-	(void) RegOps_Write(pRegister, regImage);
+	*pRegister = regImage;
 }
 
 /**

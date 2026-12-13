@@ -164,7 +164,7 @@ __STATIC_FORCEINLINE driver_status_t Codec_GPIO_StageBitStateInImage
 
 	//! Stage only the selected bit while preserving the rest of the register image
 	bitSet = (bitState == DRIVER_STATUS_ON) ? bitMask : 0x00000000UL;
-	updatedRegImage = RegOps_StageField(updatedRegImage, bitMask, bitSet);
+	updatedRegImage = UTILS_REG_MODIFY(updatedRegImage, bitMask, bitSet);
 
 	//! Store the updated register image
 	*pRegImage = updatedRegImage;
@@ -643,7 +643,7 @@ driver_status_t Codec_GPIO_StagePinConfigMode
 	}
 
 	//! Replace the target pin's MODE/CNF field
-	updatedCrxRegImage = RegOps_StageFieldValue
+	updatedCrxRegImage = // Removed UTILS_REG_MODIFYValue - use UTILS_REG_MODIFY directly
 	(
 		updatedCrxRegImage,
 		fieldShift,
@@ -654,7 +654,7 @@ driver_status_t Codec_GPIO_StagePinConfigMode
 	//! Stage input pull state inside ODR image only when the mode/config pair requires it
 	if (GPIO_PIN_MODE_CONFIG_IS_INPUT_PULL(mode, config) != 0x00U)
 	{
-		updatedOdrRegImage = RegOps_StageField
+		updatedOdrRegImage = UTILS_REG_MODIFY
 		(
 			updatedOdrRegImage,
 			pinBit,

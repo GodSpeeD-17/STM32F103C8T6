@@ -85,9 +85,9 @@ extern "C" {
  * @param[in]	_GPIOX	Target GPIO peripheral instance expression
  * @param[in]	_REG	Register member token inside @ref `GPIO_TypeDef`
  * @returns Pointer to the selected GPIO register `.REG` image.
- * @note Thin GPIO LL alias over @ref `REGOPS_REG`.
+ * @note Thin GPIO LL alias over @ref `UTILS_REG_REG`.
  */
-#define LL_GPIO_REG(_GPIOX, _REG)				REGOPS_REG((_GPIOX), _REG)
+#define LL_GPIO_REG(_GPIOX, _REG)				UTILS_REG_REG((_GPIOX), _REG)
 
 /**
  * @brief Reads one GPIO register image by register pointer
@@ -100,7 +100,7 @@ __STATIC_FORCEINLINE reg LL_GPIO_ReadRegister(const _IO* const pRegister)
 	// Local Variable
 	reg regImage = 0x00000000UL;
 	//! Read the full 32-bit register image into caller-owned storage.
-	(void) RegOps_Read(pRegister, &regImage);
+	regImage = *pRegister;
 	//! Return the full 32-bit register image to the caller.
 	return regImage;
 }
@@ -115,7 +115,7 @@ __STATIC_FORCEINLINE reg LL_GPIO_ReadRegister(const _IO* const pRegister)
 __STATIC_FORCEINLINE void LL_GPIO_WriteRegister(_IO* const pRegister, const reg regImage)
 {
 	//! Forward the complete image without adding register-specific policy.
-	(void) RegOps_Write(pRegister, regImage);
+	*pRegister = regImage;
 }
 
 /**

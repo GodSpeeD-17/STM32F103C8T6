@@ -462,7 +462,7 @@ driver_status_t GPIO_PinToggle(GPIO_TypeDef* const GPIOx, const gpio_pin_t pinMa
 	}
 
 	//! Toggle requires the current latch state, so this API owns the ODR read-modify-write path
-	ASSERT_DRIVER_STATUS(RegOps_Toggle(LL_GPIO_REG(GPIOx, ODR), (reg) pinMask));
+	UTILS_REG_TOGGLE(GPIOx->ODR, pinMask);
 
 	return DRIVER_STATUS_SUCCESS;
 }

@@ -97,10 +97,10 @@ extern "C" {
  * @param[in]	_TIMX	Target Timer peripheral instance expression
  * @param[in]	_REG	Union register member token inside @ref TIM_TypeDef
  * @returns Pointer to the selected Timer register `.REG` image.
- * @note Thin Timer LL alias over @ref `REGOPS_REG`.
+ * @note Thin Timer LL alias over @ref `UTILS_REG_REG`.
  * @note Use this only for union registers that expose a `.REG` member.
  */
-#define LL_TIM_REG(_TIMX, _REG)					REGOPS_REG((_TIMX), _REG)
+#define LL_TIM_REG(_TIMX, _REG)					UTILS_REG_REG((_TIMX), _REG)
 
 /**
  * @brief Returns pointer to a Timer scalar register image
@@ -123,7 +123,7 @@ __STATIC_FORCEINLINE reg LL_TIM_ReadRegister(const _IO* const pRegister)
 	// Local Variable
 	reg regImage = 0x00000000UL;
 	//! Read the full 32-bit register image into caller-owned storage.
-	(void) RegOps_Read(pRegister, &regImage);
+	regImage = *pRegister;
 	//! Return the full 32-bit register image to the caller.
 	return regImage;
 }
@@ -138,7 +138,7 @@ __STATIC_FORCEINLINE reg LL_TIM_ReadRegister(const _IO* const pRegister)
 __STATIC_FORCEINLINE void LL_TIM_WriteRegister(_IO* const pRegister, const reg regImage)
 {
 	//! Forward the complete image without adding register-specific policy.
-	(void) RegOps_Write(pRegister, regImage);
+	*pRegister = regImage;
 }
 
 /**

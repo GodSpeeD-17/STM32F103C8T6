@@ -58,9 +58,9 @@ extern "C" {
  * - `VAL`
  * - `CALIB`
  * @returns Pointer to the selected SysTick register image
- * @note Thin SysTick LL alias over the shared `REGOPS_REG` macro
+ * @note Thin SysTick LL alias over the shared `UTILS_REG_REG` macro
  */
-#define LL_SysTick_REG(_REG)		REGOPS_REG(SysTick, _REG)
+#define LL_SysTick_REG(_REG)		UTILS_REG_REG(SysTick, _REG)
 
 /**
  * @brief Reads one SysTick register image by register pointer
@@ -77,7 +77,7 @@ __STATIC_FORCEINLINE reg LL_SysTick_ReadRegister(const _IO* const pRegister)
 	reg registerImage = 0x00000000UL;
 
 	//! Centralize the full-width volatile read through the shared register utility.
-	(void) RegOps_Read(pRegister, &registerImage);
+	registerImage = *pRegister;
 	//! Return the complete image without applying SysTick field interpretation.
 	return registerImage;
 }
@@ -96,7 +96,7 @@ __STATIC_FORCEINLINE reg LL_SysTick_ReadRegister(const _IO* const pRegister)
 __STATIC_FORCEINLINE void LL_SysTick_WriteRegister(_IO* const pRegister, const reg registerImage)
 {
 	//! Centralize the full-width volatile write without adding register policy.
-	(void) RegOps_Write(pRegister, registerImage);
+	*pRegister = registerImage;
 }
 
 /**

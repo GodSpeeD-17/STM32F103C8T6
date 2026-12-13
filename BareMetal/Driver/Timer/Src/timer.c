@@ -34,7 +34,7 @@
  * configuration, timebase fields, counter fields, IRQ sources/events, and
  * blocking delay helpers at the end. Local helpers are kept ahead of the public
  * functions read as orchestration over validation, codec staging, and the
- * shared `RegOps_WriteIfChanged()` dirty-write primitive.
+ * shared `UTILS_REG_WRITE_IF_CHANGED()` dirty-write primitive.
  */
 
 // ==================================================================================================== //
@@ -656,7 +656,8 @@ __STATIC_FORCEINLINE driver_status_t _TIM_WriteCR1IfChanged
 	//! Validate the instance before deriving its CR1 register address.
 	ASSERT_DRIVER_STATUS(_TIM_ValidateInstance(TIMx));
 	//! Delegate the generic comparison/write policy while retaining Timer-specific address selection.
-	return RegOps_WriteIfChanged(LL_TIM_REG(TIMx, CR1), currentRegImage, stagedRegImage);
+	UTILS_REG_WRITE_IF_CHANGED(LL_TIM_REG(TIMx, CR1), currentRegImage, stagedRegImage);
+	return DRIVER_STATUS_SUCCESS;
 }
 
 /**
@@ -684,7 +685,8 @@ __STATIC_FORCEINLINE driver_status_t _TIM_WritePSCIfChanged
 	//! Validate the instance before deriving its PSC register address.
 	ASSERT_DRIVER_STATUS(_TIM_ValidateInstance(TIMx));
 	//! Delegate the generic comparison/write policy while retaining Timer-specific address selection.
-	return RegOps_WriteIfChanged(LL_TIM_SCALAR_REG(TIMx, PSC), currentRegImage, stagedRegImage);
+	UTILS_REG_WRITE_IF_CHANGED(LL_TIM_SCALAR_REG(TIMx, PSC), currentRegImage, stagedRegImage);
+	return DRIVER_STATUS_SUCCESS;
 }
 
 /**
@@ -712,7 +714,8 @@ __STATIC_FORCEINLINE driver_status_t _TIM_WriteARRIfChanged
 	//! Validate the instance before deriving its ARR register address.
 	ASSERT_DRIVER_STATUS(_TIM_ValidateInstance(TIMx));
 	//! Delegate the generic comparison/write policy while retaining Timer-specific address selection.
-	return RegOps_WriteIfChanged(LL_TIM_SCALAR_REG(TIMx, ARR), currentRegImage, stagedRegImage);
+	UTILS_REG_WRITE_IF_CHANGED(LL_TIM_SCALAR_REG(TIMx, ARR), currentRegImage, stagedRegImage);
+	return DRIVER_STATUS_SUCCESS;
 }
 
 /**
@@ -740,7 +743,8 @@ __STATIC_FORCEINLINE driver_status_t _TIM_WriteCNTIfChanged
 	//! Validate the instance before deriving its CNT register address.
 	ASSERT_DRIVER_STATUS(_TIM_ValidateInstance(TIMx));
 	//! Delegate the generic comparison/write policy while retaining Timer-specific address selection.
-	return RegOps_WriteIfChanged(LL_TIM_SCALAR_REG(TIMx, CNT), currentRegImage, stagedRegImage);
+	UTILS_REG_WRITE_IF_CHANGED(LL_TIM_SCALAR_REG(TIMx, CNT), currentRegImage, stagedRegImage);
+	return DRIVER_STATUS_SUCCESS;
 }
 
 // ==================================================================================================== //

@@ -290,7 +290,7 @@ driver_status_t Codec_GPIO_IRQ_StageResetPortRouting
 	//! Clear only the selected EXTI line route field inside the EXTICR image
 	fieldShift = Codec_GPIO_IRQ_GetRoutingFieldBitPos(pinIndex);
 	fieldMask = REG_FIELD_VALUE(fieldShift, GPIO_IRQ_EXTICR_PORT_ROUTE_FIELD_MASK);
-	updatedRegImage = RegOps_StageField(updatedRegImage, fieldMask, 0x00000000UL);
+	updatedRegImage = UTILS_REG_MODIFY(updatedRegImage, fieldMask, 0x00000000UL);
 
 	*pExticrRegImage = updatedRegImage;
 	return DRIVER_STATUS_SUCCESS;
@@ -405,8 +405,8 @@ driver_status_t Codec_GPIO_IRQ_StageResetTrigger
 	}
 
 	//! Clear both rising and falling trigger bits for the selected line(s) so callers always start from a known reset state.
-	updatedRtsrRegImage = RegOps_StageField(updatedRtsrRegImage, lineMask, 0x00000000UL);
-	updatedFtsrRegImage = RegOps_StageField(updatedFtsrRegImage, lineMask, 0x00000000UL);
+	updatedRtsrRegImage = UTILS_REG_MODIFY(updatedRtsrRegImage, lineMask, 0x00000000UL);
+	updatedFtsrRegImage = UTILS_REG_MODIFY(updatedFtsrRegImage, lineMask, 0x00000000UL);
 
 	*pRtsrRegImage = updatedRtsrRegImage;
 	*pFtsrRegImage = updatedFtsrRegImage;

@@ -85,9 +85,9 @@ extern "C" {
  * @param[in]	_I2Cx	Target I2C peripheral instance expression
  * @param[in]	_REG	Register member token inside @ref `I2C_TypeDef`
  * @returns Pointer to the selected I2C register `.REG` image.
- * @note Thin I2C LL alias over @ref `REGOPS_REG`.
+ * @note Thin I2C LL alias over @ref `UTILS_REG_REG`.
  */
-#define LL_I2C_REG(_I2Cx, _REG)				REGOPS_REG((_I2Cx), _REG)
+#define LL_I2C_REG(_I2Cx, _REG)				UTILS_REG_REG((_I2Cx), _REG)
 
 /**
  * @brief Reads one I2C register image by register pointer
@@ -100,7 +100,7 @@ __STATIC_FORCEINLINE_LL reg LL_I2C_ReadRegister(const _IO* const pRegister)
 	// Local Variable
 	reg registerImage = 0x00000000UL;
 	//! Read the full 32-bit register image into caller-owned storage.
-	(void) RegOps_Read(pRegister, &registerImage);
+	registerImage = *pRegister;
 	//! Return the full 32-bit register image to the caller.
 	return registerImage;
 }
@@ -115,7 +115,7 @@ __STATIC_FORCEINLINE_LL reg LL_I2C_ReadRegister(const _IO* const pRegister)
 __STATIC_FORCEINLINE void LL_I2C_WriteRegister(_IO* const pRegister, const reg registerImage)
 {
 	//! Forward the complete image without adding register-specific policy.
-	(void) RegOps_Write(pRegister, registerImage);
+	*pRegister = registerImage;
 }
 
 /**

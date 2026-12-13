@@ -379,6 +379,27 @@ header guard and an Includes banner, in this order:
 
 # 2. Naming Conventions
 
+## 2.0 Header-Owned Symbol Naming
+
+- Every typedef, function, and macro name must be justified: the name must
+  make its purpose and ownership obvious at the point of use. Do not introduce
+  an arbitrary or convenience-only name when a precise domain name exists.
+- A function or macro must carry an ownership prefix derived from its owning
+  header/module so the definition site is identifiable from the symbol name.
+  For example, macros defined in `BareMetal/Core/Inc/stm32f1xx_utils.h` use
+  the `UTILS_` prefix (for register helpers, `UTILS_REG_*()`), and functions in
+  the same module keep the same module identity in their public name.
+- The same rule applies across Core and Driver headers: `RCC_`/`RCC_...` for
+  `rcc.h`/RCC-owned symbols, `GPIO_` for GPIO-owned symbols, `USART_` for
+  USART-owned symbols, etc. Do not invent a generic unscoped name for a
+  module-owned symbol.
+- Required ABI/linker/processor/C-library symbol names are exempt when an
+  external contract fixes the name (for example reset/exception handlers,
+  `main`, or syscall hooks). Document the exemption at the definition site.
+- When renaming an existing symbol, update every declaration, definition, call
+  site, Doxygen `@ref`/`@def`, and related test/documentation reference in the
+  same change.
+
 ## 2.1 Selector Macros vs. Typedef Stem
 
 - Every value macro for a selector typedef must carry that typedef's own
@@ -410,8 +431,10 @@ header guard and an Includes banner, in this order:
 - A single-bit field exposes `_Pos`, `_Msk`, and the unsuffixed mask alias.
 - A multi-bit field exposes `_Pos`, `_Width`, `_Msk`, and the unsuffixed
   mask alias, in that order.
-- `_Pos`/`_Width` use `reg_bit_pos_t`/`reg_field_width_t`; `_Msk` uses
-  `REG_BIT_MASK()` or `REG_FIELD_MASK()`.
+- `_Pos`/`_Width` use `reg_bit_pos_t`/`reg_field_width_t`; `_Msk` uses the
+  owning-header register-mask helper macro (for example
+  `UTILS_REG_BIT_MASK()` or `UTILS_REG_FIELD_MASK()` in
+  `stm32f1xx_utils.h`).
 - Group raw register-field macros under one banner per owning register;
   order fields least-significant-bit first. When two documented views begin
   at the same bit, keep each internally complete and place the broader
@@ -467,8 +490,20 @@ header guard and an Includes banner, in this order:
 
 # 3. Source Formatting & Layout
 
-## 3.1 Control Flow
+## 3.1 Braces and Control Flow
 
+- Use Allman braces for function definitions: place the opening brace on its
+  own line below the function signature/parameter list.
+
+  ```c
+  driver_status_t PERIPH_DoThing(const uint32_t value)
+  {
+  	//! Explain why this operation exists.
+  	return DRIVER_STATUS_SUCCESS;
+  }
+  ```
+
+- Use tabs for indentation. Do not use spaces for indentation.
 - Prefer explicit `if`/`else` over ternary expressions — the longer form
   keeps state mapping and error behavior easy to scan.
 - Use fully braced, multi-line `switch` cases, with assignments, `break`,
@@ -663,10 +698,12 @@ the register-banner ordering and `_Pos`/`_Width`/`_Msk` family rules.)
   in the respective peripheral stack (e.g. oscillator/clock-frequency
   limits belong to RCC).
 - Peripheral-independent register *behavior* (e.g. compare-and-write) lives
-  in a shared primitive like `RegOps_WriteIfChanged()`; a peripheral (Timer)
-  wraps it to validate its own instance/register selection, and other
-  peripherals (GPIO, RCC) can reuse the same primitive while keeping their
-  own rules.
+  in a shared utils **macro** primitive (for example `UTILS_REG_WRITE_IF_CHANGED`
+  defined in `stm32f1xx_utils.h`); a peripheral (Timer) wraps it to validate its
+  own instance/register selection, and other peripherals (GPIO, RCC) can reuse
+  the same primitive while keeping their own rules. No inline function carries
+  a status return — the macro expands to a single dirty-write when the images
+  differ, zero writes when they are equal.
 - Reserve a static LUT for genuine table-shaped per-instance data — the
   kind of mapping that would otherwise need real metadata storage (e.g. a
   GPIO pin-routing table with port/pin/mode per instance). When such a LUT
@@ -703,7 +740,7 @@ the register-banner ordering and `_Pos`/`_Width`/`_Msk` family rules.)
   generic pointer-based read primitive and one generic pointer-based write
   primitive. Named register accessors select the right `.REG` pointer and
   delegate to those primitives — never repeat direct dereference or
-  `RegOps_Read()`/`RegOps_Write()` mechanics. Keep the named surface
+  `UTILS_RegRead()`/`UTILS_RegWrite()` mechanics. Keep the named surface
   symmetric where hardware permits; preserve truthful asymmetry for
   read-only, write-only, and action-port registers, documenting *why* the
   missing direction/conjugate doesn't exist. A semantic write-to-clear
@@ -1160,6 +1197,11 @@ the register-banner ordering and `_Pos`/`_Width`/`_Msk` family rules.)
 
 # Preference Log
 
+- 2026-12-13: Required justified typedef/function/macro names; module-owned
+  symbols must carry a header/module ownership prefix (for example
+  `UTILS_REG_*()` macros and `UTILS_Reg*()` helpers in
+  `stm32f1xx_utils.h`), with ABI-fixed names explicitly exempted. Required
+  Allman braces for function definitions and tabs for indentation.
 - 2026-08-28: Standardized the new-header metadata block: every new header
   starts with `@file`/`@author`/`@brief`/`@version`/`@date`/`@details`, a
   `// Header Guards` marker, `#ifndef`/`#define`, an `=`-border `// Includes`

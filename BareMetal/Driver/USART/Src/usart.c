@@ -30,7 +30,7 @@
  * `usart.h`: operation state, root configuration, IRQ sources, then IRQ
  * events. Local helpers are kept ahead of the public functions and read as
  * orchestration over validation, codec staging, and the shared
- * `RegOps_WriteIfChanged()` dirty-write primitive.
+ * `UTILS_REG_WRITE_IF_CHANGED()` dirty-write primitive.
  */
 
 // ==================================================================================================== //
@@ -342,7 +342,8 @@ __STATIC_FORCEINLINE driver_status_t _USART_ValidateClockEnabled(const USART_Typ
 __STATIC_FORCEINLINE driver_status_t _USART_WriteCR1IfChanged(USART_TypeDef* const USARTx, const reg currentRegImage, const reg stagedRegImage)
 {
 	ASSERT_DRIVER_STATUS(_USART_ValidateInstance(USARTx));
-	return RegOps_WriteIfChanged(LL_USART_REG(USARTx, CR1), currentRegImage, stagedRegImage);
+	UTILS_REG_WRITE_IF_CHANGED(LL_USART_REG(USARTx, CR1), currentRegImage, stagedRegImage);
+	return DRIVER_STATUS_SUCCESS;
 }
 
 /**
@@ -358,7 +359,8 @@ __STATIC_FORCEINLINE driver_status_t _USART_WriteCR1IfChanged(USART_TypeDef* con
 __STATIC_FORCEINLINE driver_status_t _USART_WriteCR2IfChanged(USART_TypeDef* const USARTx, const reg currentRegImage, const reg stagedRegImage)
 {
 	ASSERT_DRIVER_STATUS(_USART_ValidateInstance(USARTx));
-	return RegOps_WriteIfChanged(LL_USART_REG(USARTx, CR2), currentRegImage, stagedRegImage);
+	UTILS_REG_WRITE_IF_CHANGED(LL_USART_REG(USARTx, CR2), currentRegImage, stagedRegImage);
+	return DRIVER_STATUS_SUCCESS;
 }
 
 /**
@@ -374,7 +376,8 @@ __STATIC_FORCEINLINE driver_status_t _USART_WriteCR2IfChanged(USART_TypeDef* con
 __STATIC_FORCEINLINE driver_status_t _USART_WriteCR3IfChanged(USART_TypeDef* const USARTx, const reg currentRegImage, const reg stagedRegImage)
 {
 	ASSERT_DRIVER_STATUS(_USART_ValidateInstance(USARTx));
-	return RegOps_WriteIfChanged(LL_USART_REG(USARTx, CR3), currentRegImage, stagedRegImage);
+	UTILS_REG_WRITE_IF_CHANGED(LL_USART_REG(USARTx, CR3), currentRegImage, stagedRegImage);
+	return DRIVER_STATUS_SUCCESS;
 }
 
 /**
@@ -390,7 +393,8 @@ __STATIC_FORCEINLINE driver_status_t _USART_WriteCR3IfChanged(USART_TypeDef* con
 __STATIC_FORCEINLINE driver_status_t _USART_WriteBRRIfChanged(USART_TypeDef* const USARTx, const reg currentRegImage, const reg stagedRegImage)
 {
 	ASSERT_DRIVER_STATUS(_USART_ValidateInstance(USARTx));
-	return RegOps_WriteIfChanged(LL_USART_REG(USARTx, BRR), currentRegImage, stagedRegImage);
+	UTILS_REG_WRITE_IF_CHANGED(LL_USART_REG(USARTx, BRR), currentRegImage, stagedRegImage);
+	return DRIVER_STATUS_SUCCESS;
 }
 
 // ==================================================================================================== //

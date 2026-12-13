@@ -1067,15 +1067,15 @@ driver_status_t RCC_ConfigFlash(const rcc_flash_config_t* const pFlashConfig)
 		}
 	}
 
-	REGOPS_MODIFY(&(pFlash->ACR.REG), FLASH_ACR_LATENCY_Msk, flashLatency);
+	UTILS_REG_MODIFY(&(pFlash->ACR.REG), FLASH_ACR_LATENCY_Msk, flashLatency);
 
 	if (pFlashConfig->prefetch == RCC_FLASH_PREFETCH_ENABLE)
 	{
-		REGOPS_SET(&(pFlash->ACR.REG), FLASH_ACR_PRFTBE);
+		UTILS_REG_SET(&(pFlash->ACR.REG), FLASH_ACR_PRFTBE);
 	}
 	else if (pFlashConfig->prefetch == RCC_FLASH_PREFETCH_DISABLE)
 	{
-		REGOPS_CLEAR(&(pFlash->ACR.REG), FLASH_ACR_PRFTBE);
+		UTILS_REG_CLEAR(&(pFlash->ACR.REG), FLASH_ACR_PRFTBE);
 	}
 	else
 	{

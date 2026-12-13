@@ -151,7 +151,7 @@ driver_status_t GPIO_IRQ_Init
 	//! Mask the selected lines before reconfiguring the GPIO input mode so a transient level
 	//! change while the pin is being reconfigured cannot latch a spurious pending bit.
 	originalExtiImrRegImage = LL_GPIO_IRQ_ReadIMR();
-	extiImrRegImage = RegOps_StageField(originalExtiImrRegImage, (reg) pinMask, 0x00000000UL);
+	extiImrRegImage = UTILS_REG_MODIFY(originalExtiImrRegImage, (reg) pinMask, 0x00000000UL);
 	currentExtiImrRegImage = originalExtiImrRegImage;
 	if (extiImrRegImage != originalExtiImrRegImage)
 	{
@@ -250,7 +250,7 @@ driver_status_t GPIO_IRQ_Init
 	}
 	//! Unmask the selected lines last, only after routing, trigger, and pending state are
 	//! fully committed, so the line cannot signal against a half-configured setup.
-	extiImrRegImage = RegOps_StageField(currentExtiImrRegImage, (reg) pinMask, (reg) pinMask);
+	extiImrRegImage = UTILS_REG_MODIFY(currentExtiImrRegImage, (reg) pinMask, (reg) pinMask);
 	if (extiImrRegImage != currentExtiImrRegImage)
 	{
 		LL_GPIO_IRQ_WriteIMR(extiImrRegImage);
@@ -288,7 +288,7 @@ driver_status_t GPIO_IRQ_Deinit(GPIO_TypeDef* const GPIOx, const gpio_pin_t pinM
 	//! Mask the selected lines first so trigger and routing teardown cannot latch a
 	//! spurious pending bit while the line configuration is being torn down.
 	originalExtiImrRegImage = LL_GPIO_IRQ_ReadIMR();
-	extiImrRegImage = RegOps_StageField(originalExtiImrRegImage, (reg) pinMask, 0x00000000UL);
+	extiImrRegImage = UTILS_REG_MODIFY(originalExtiImrRegImage, (reg) pinMask, 0x00000000UL);
 	currentExtiImrRegImage = originalExtiImrRegImage;
 	if (extiImrRegImage != originalExtiImrRegImage)
 	{

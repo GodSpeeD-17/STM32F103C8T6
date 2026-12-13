@@ -88,18 +88,18 @@ extern "C" {
  * @def LL_GPIO_IRQ_EXTI_REG
  * @param[in]	_REG	Register member token inside @ref `EXTI_TypeDef`
  * @returns Pointer to the selected EXTI register `.REG` image.
- * @note Thin GPIO IRQ LL alias over @ref `REGOPS_REG`.
+ * @note Thin GPIO IRQ LL alias over @ref `UTILS_REG_REG`.
  */
-#define LL_GPIO_IRQ_EXTI_REG(_REG)						REGOPS_REG(EXTI, _REG)
+#define LL_GPIO_IRQ_EXTI_REG(_REG)						UTILS_REG_REG(EXTI, _REG)
 
 /**
  * @brief Returns pointer to an AFIO register `.REG` image
  * @def LL_GPIO_IRQ_AFIO_REG
  * @param[in]	_REG	Register member token inside @ref `AFIO_TypeDef`
  * @returns Pointer to the selected AFIO register `.REG` image.
- * @note Thin GPIO IRQ LL alias over @ref `REGOPS_REG`.
+ * @note Thin GPIO IRQ LL alias over @ref `UTILS_REG_REG`.
  */
-#define LL_GPIO_IRQ_AFIO_REG(_REG)						REGOPS_REG(AFIO, _REG)
+#define LL_GPIO_IRQ_AFIO_REG(_REG)						UTILS_REG_REG(AFIO, _REG)
 
 /**
  * @brief Reads one EXTI/AFIO register image by register pointer
@@ -113,7 +113,7 @@ __STATIC_FORCEINLINE reg LL_GPIO_IRQ_ReadRegister(const _IO* const pRegister)
 	reg regImage = 0x00000000UL;
 
 	//! Read the full 32-bit register image into caller-owned storage.
-	(void) RegOps_Read(pRegister, &regImage);
+	regImage = *pRegister;
 	//! Return the full 32-bit register image to the caller.
 	return regImage;
 }
@@ -128,7 +128,7 @@ __STATIC_FORCEINLINE reg LL_GPIO_IRQ_ReadRegister(const _IO* const pRegister)
 __STATIC_FORCEINLINE void LL_GPIO_IRQ_WriteRegister(_IO* const pRegister, const reg regImage)
 {
 	//! Forward the complete image without adding register-specific policy.
-	(void) RegOps_Write(pRegister, regImage);
+	*pRegister = regImage;
 }
 
 /**
