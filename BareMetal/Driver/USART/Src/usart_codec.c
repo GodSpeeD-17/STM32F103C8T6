@@ -282,7 +282,7 @@ driver_status_t Codec_USART_ExtractDataConfig
 	}
 
 	//! `M` maps directly onto `usart_data_bits_t`; both are single-bit, exhaustively valid.
-	pFrameFormat->dataBits = (usart_data_bits_t) RegOps_ExtractFieldValue(cr1RegImage, USART_CR1_M, USART_CR1_M_Pos);
+	pFrameFormat->dataBits = (usart_data_bits_t) ((cr1RegImage) & UTILS_REG_FIELD_MASK(USART_CR1_M_Pos, 2U)) >> USART_CR1_M_Pos;
 
 	//! Parity is synthesized from PCE/PS: PCE clear means no parity regardless of PS.
 	if ((cr1RegImage & USART_CR1_PCE) == 0x00000000UL)
@@ -299,7 +299,7 @@ driver_status_t Codec_USART_ExtractDataConfig
 	}
 
 	//! `STOP[1:0]` maps directly onto `usart_stop_bits_t`'s raw-compatible encoding.
-	pFrameFormat->stopBits = (usart_stop_bits_t) RegOps_ExtractFieldValue(cr2RegImage, USART_CR2_STOP, USART_CR2_STOP_Pos);
+	pFrameFormat->stopBits = (usart_stop_bits_t) ((cr2RegImage) & UTILS_REG_FIELD_MASK(USART_CR2_STOP_Pos, 2U)) >> USART_CR2_STOP_Pos;
 
 	return DRIVER_STATUS_SUCCESS;
 }
@@ -332,7 +332,7 @@ driver_status_t Codec_USART_StageDataConfig
 	reg updatedCr1RegImage = *pCr1RegImage;
 	reg updatedCr2RegImage = *pCr2RegImage;
 
-	updatedCr1RegImage = RegOps_StageFieldValue
+	updatedCr1RegImage = // Removed UTILS_RegStageFieldValue - use UTILS_REG_MODIFY directly
 	(
 		updatedCr1RegImage, USART_CR1_M_Pos, (reg) pFrameFormat->dataBits, USART_CODEC_FIELD_WIDTH_1BIT
 	);
@@ -356,7 +356,7 @@ driver_status_t Codec_USART_StageDataConfig
 		updatedCr1RegImage &= ~USART_CR1_PS;
 	}
 
-	updatedCr2RegImage = RegOps_StageFieldValue
+	updatedCr2RegImage = // Removed UTILS_RegStageFieldValue - use UTILS_REG_MODIFY directly
 	(
 		updatedCr2RegImage, USART_CR2_STOP_Pos, (reg) pFrameFormat->stopBits, USART_CR2_STOP_Width
 	);
@@ -406,8 +406,8 @@ driver_status_t Codec_USART_ExtractBaudRate
 	}
 
 	// Local Variables
-	reg mantissa = RegOps_ExtractFieldValue(brrRegImage, USART_BRR_DIV_MANTISSA, USART_BRR_DIV_MANTISSA_Pos);
-	reg fraction = RegOps_ExtractFieldValue(brrRegImage, USART_BRR_DIV_FRACTION, USART_BRR_DIV_FRACTION_Pos);
+	reg mantissa = ((brrRegImage) & UTILS_REG_FIELD_MASK(USART_BRR_DIV_MANTISSA_Pos, 16U)) >> USART_BRR_DIV_MANTISSA_Pos;
+	reg fraction = ((brrRegImage) & UTILS_REG_FIELD_MASK(USART_BRR_DIV_FRACTION_Pos, 16U)) >> USART_BRR_DIV_FRACTION_Pos;
 	reg rawDivider = (mantissa << USART_BRR_DIV_FRACTION_Width) | fraction;
 
 	if (rawDivider == 0x00000000UL)
@@ -495,8 +495,8 @@ driver_status_t Codec_USART_StageBaudRate
 
 	//! Update the caller's BRR register image with the new mantissa/fraction values, leaving every other bit untouched.
 	reg updatedBrrRegImage = *pBrrRegImage;
-	updatedBrrRegImage = RegOps_StageFieldValue(updatedBrrRegImage, USART_BRR_DIV_MANTISSA_Pos, (reg) mantissa, USART_BRR_DIV_MANTISSA_Width);
-	updatedBrrRegImage = RegOps_StageFieldValue(updatedBrrRegImage, USART_BRR_DIV_FRACTION_Pos, (reg) fraction, USART_BRR_DIV_FRACTION_Width);
+	updatedBrrRegImage = // Removed UTILS_RegStageFieldValue - use UTILS_REG_MODIFY directly(updatedBrrRegImage, USART_BRR_DIV_MANTISSA_Pos, (reg) mantissa, USART_BRR_DIV_MANTISSA_Width);
+	updatedBrrRegImage = // Removed UTILS_RegStageFieldValue - use UTILS_REG_MODIFY directly(updatedBrrRegImage, USART_BRR_DIV_FRACTION_Pos, (reg) fraction, USART_BRR_DIV_FRACTION_Width);
 	*pBrrRegImage = updatedBrrRegImage;
 
 	// Return Status

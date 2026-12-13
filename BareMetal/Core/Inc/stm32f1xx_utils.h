@@ -106,11 +106,7 @@ extern "C" {
  * @warning Bits positioned beyond bit `31U` are discarded.
  */
 #define UTILS_REG_FIELD_PACK(_Pos, _Val, _FieldWidth)				\
-	UTILS_REG_FIELD_VALUE												\
-	(															\
-		((reg_bit_pos_t) (_Pos)),								\
-		(((reg) (_Val)) & UTILS_REG_FIELD_MASK(0U, (_FieldWidth)))	\
-	)
+	UTILS_REG_FIELD_VALUE(((reg_bit_pos_t) (_Pos)), (((reg) (_Val)) & UTILS_REG_FIELD_MASK(0U, (_FieldWidth))))
 
 /**
  * @brief Creates a single-bit mask at the requested bit position
@@ -216,9 +212,8 @@ extern "C" {
  * @returns Updated register image
  * @note Bits in @p _PositionedFieldValue outside @p _PositionedFieldMask are ignored.
  */
-#define UTILS_REG_MODIFY(_Register, _PositionedFieldMask, _PositionedFieldValue)			\
-	(*(_Register) = (*(_Register) & ~(_PositionedFieldMask)) |							\
-		((_PositionedFieldValue) & (_PositionedFieldMask)))
+#define UTILS_REG_MODIFY(_Register, _PositionedFieldMask, _PositionedFieldValue)		\
+	(*(_Register) = (*(_Register) & ~(_PositionedFieldMask)) |	((_PositionedFieldValue) & (_PositionedFieldMask)))
 
 /**
  * @brief Writes a register image only when its staged image differs from current
@@ -231,42 +226,16 @@ extern "C" {
  * The caller is responsible for ensuring @p currentRegisterImage is a valid
  * snapshot of @p pRegister prior to this call.
  */
-#define UTILS_REG_WRITE_IF_CHANGED(_Register, _CurrentImage, _StagedImage)			\
-	do {																	\
-		if ((_CurrentImage) != (_StagedImage)) {						\
-			*(_Register) = (_StagedImage);							\
-		}																\
-	} while (0)
+#define UTILS_REG_WRITE_IF_CHANGED(_Register, _CurrentImage, _StagedImage)		\
+do																				\
+{																				\
+	if ((_CurrentImage) != (_StagedImage))										\
+	{																			\
+		*(_Register) = (_StagedImage);											\
+	}																			\
+} while (0)
 
 /** @} */ // 01_STM32F1xx_Utilities_02_UTILS_REG
-
-// ==================================================================================================== //
-//											Register Operations Utilities								//
-// ==================================================================================================== //
-
-/**
- * @defgroup 01_STM32F1xx_Utilities_04_RegisterOps Register Operations Utilities
- * @ingroup 01_STM32F1xx_Utilities
- * @brief Checked helpers for staging and accessing 32-bit registers
- * @{
- *
- * These inline helpers transform caller-owned `reg` images with **no volatile I/O**.
- * They are used to compose multi-field changes into one dirty write, or to
- * extract/Stage fields in a type-safe way before the final MMIO commit.
- * All validation is the caller's responsibility; these functions never touch
- * hardware.
- */
-
-/**
- * @brief Replaces a positioned field in a register image
- * @param[in] registerImage Register image before field replacement
- * @param[in] positionedFieldMask Register-positioned field mask
- * @param[in] positionedFieldValue Register-positioned replacement value
- * @returns Updated register image as @ref reg
- * @note Bits in @p positionedFieldValue outside @p positionedFieldMask are ignored.
- */
-
-/** @} */ // 01_STM32F1xx_Utilities_04_RegisterOps
 
 // --- C++ Safeguards ---
 #ifdef __cplusplus

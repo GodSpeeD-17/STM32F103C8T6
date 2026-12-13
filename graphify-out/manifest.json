@@ -1,0 +1,627 @@
+{
+  "BareMetal/Core/Inc/cmsis_gcc.h": {
+    "mtime": 1761295929.2391913,
+    "seen": 1797076391.4850667,
+    "ast_hash": "b5e1d5e958015c9682931715c07cffc3",
+    "semantic_hash": "b5e1d5e958015c9682931715c07cffc3"
+  },
+  "BareMetal/Core/Inc/stm32f1xx.h": {
+    "mtime": 1794197820.9460156,
+    "seen": 1797076391.4851415,
+    "ast_hash": "eac5f13b7d56611cce08ce8837c59292",
+    "semantic_hash": "eac5f13b7d56611cce08ce8837c59292"
+  },
+  "BareMetal/Core/Inc/stm32f1xx_adc.h": {
+    "mtime": 1787726705.5393972,
+    "seen": 1797076391.4851904,
+    "ast_hash": "c157dc4c7bd2d5397ea333123248a60c",
+    "semantic_hash": "c157dc4c7bd2d5397ea333123248a60c"
+  },
+  "BareMetal/Core/Inc/stm32f1xx_advtim.h": {
+    "mtime": 1762568315.4017005,
+    "seen": 1797076391.4852328,
+    "ast_hash": "62001f8a3e4c196a08cc4f35aa0f6e6c",
+    "semantic_hash": "62001f8a3e4c196a08cc4f35aa0f6e6c"
+  },
+  "BareMetal/Core/Inc/stm32f1xx_afio.h": {
+    "mtime": 1787389078.5586576,
+    "seen": 1797076391.4852757,
+    "ast_hash": "ae2448433ba0f8b4dcca5a7708131c55",
+    "semantic_hash": "ae2448433ba0f8b4dcca5a7708131c55"
+  },
+  "BareMetal/Core/Inc/stm32f1xx_base_address.h": {
+    "mtime": 1787726705.5393972,
+    "seen": 1797076391.485316,
+    "ast_hash": "dd9e7d4b0ffcd6458f8091d4a16072d6",
+    "semantic_hash": "dd9e7d4b0ffcd6458f8091d4a16072d6"
+  },
+  "BareMetal/Core/Inc/stm32f1xx_base_offset.h": {
+    "mtime": 1787726705.5393972,
+    "seen": 1797076391.4853566,
+    "ast_hash": "8e09dd07511681f84061b7c2edd36668",
+    "semantic_hash": "8e09dd07511681f84061b7c2edd36668"
+  },
+  "BareMetal/Core/Inc/stm32f1xx_can.h": {
+    "mtime": 1787726705.5413973,
+    "seen": 1797076391.4853961,
+    "ast_hash": "8dce873e13a212fb0c3640b911e577d6",
+    "semantic_hash": "8dce873e13a212fb0c3640b911e577d6"
+  },
+  "BareMetal/Core/Inc/stm32f1xx_data_types.h": {
+    "mtime": 1794205886.3340993,
+    "seen": 1797076391.4854453,
+    "ast_hash": "620d5890eb9484d55a49d7ba3e408789",
+    "semantic_hash": "620d5890eb9484d55a49d7ba3e408789"
+  },
+  "BareMetal/Core/Inc/stm32f1xx_defines.h": {
+    "mtime": 1787726705.5433972,
+    "seen": 1797076391.485494,
+    "ast_hash": "00f142bddea6fdeb3362f8300387582c",
+    "semantic_hash": "00f142bddea6fdeb3362f8300387582c"
+  },
+  "BareMetal/Core/Inc/stm32f1xx_dma.h": {
+    "mtime": 1762568404.4254353,
+    "seen": 1797076391.4855375,
+    "ast_hash": "981af1573e6f7aadf556bc90ef2516f2",
+    "semantic_hash": "981af1573e6f7aadf556bc90ef2516f2"
+  },
+  "BareMetal/Core/Inc/stm32f1xx_exti.h": {
+    "mtime": 1787389078.5646577,
+    "seen": 1797076391.4855764,
+    "ast_hash": "f861dfc5eba1d2a45f4b0db9530f95f0",
+    "semantic_hash": "f861dfc5eba1d2a45f4b0db9530f95f0"
+  },
+  "BareMetal/Core/Inc/stm32f1xx_flash.h": {
+    "mtime": 1787726705.5433972,
+    "seen": 1797076391.485614,
+    "ast_hash": "1cde89157e6556d41b1e70b66d11e798",
+    "semantic_hash": "1cde89157e6556d41b1e70b66d11e798"
+  },
+  "BareMetal/Core/Inc/stm32f1xx_gpio.h": {
+    "mtime": 1787458300.7372272,
+    "seen": 1797076391.4856515,
+    "ast_hash": "c0a02887d5a73e77bc8524cbe5c75068",
+    "semantic_hash": "c0a02887d5a73e77bc8524cbe5c75068"
+  },
+  "BareMetal/Core/Inc/stm32f1xx_i2c.h": {
+    "mtime": 1793453797.4196558,
+    "seen": 1797076391.485688,
+    "ast_hash": "f7d5a9e6209f2489a1da2a54804f84d1",
+    "semantic_hash": "f7d5a9e6209f2489a1da2a54804f84d1"
+  },
+  "BareMetal/Core/Inc/stm32f1xx_nvic.h": {
+    "mtime": 1787726705.545397,
+    "seen": 1797076391.4857252,
+    "ast_hash": "630f8670321b09faa3e592d42389e099",
+    "semantic_hash": "630f8670321b09faa3e592d42389e099"
+  },
+  "BareMetal/Core/Inc/stm32f1xx_rcc.h": {
+    "mtime": 1787389078.5676577,
+    "seen": 1797076391.4857621,
+    "ast_hash": "f0ec8b9a8f9bb7059d3b0215b5df0ad9",
+    "semantic_hash": "f0ec8b9a8f9bb7059d3b0215b5df0ad9"
+  },
+  "BareMetal/Core/Inc/stm32f1xx_scb.h": {
+    "mtime": 1787726705.545397,
+    "seen": 1797076391.485799,
+    "ast_hash": "522b7c19b4944c635c58dfbef6473e7f",
+    "semantic_hash": "522b7c19b4944c635c58dfbef6473e7f"
+  },
+  "BareMetal/Core/Inc/stm32f1xx_spi.h": {
+    "mtime": 1787726705.545397,
+    "seen": 1797076391.4858356,
+    "ast_hash": "0247cb020b62281935fdc26857b79680",
+    "semantic_hash": "0247cb020b62281935fdc26857b79680"
+  },
+  "BareMetal/Core/Inc/stm32f1xx_systick.h": {
+    "mtime": 1787726705.546397,
+    "seen": 1797076391.4858718,
+    "ast_hash": "8a25b6537ade9de6408394d490d0199e",
+    "semantic_hash": "8a25b6537ade9de6408394d490d0199e"
+  },
+  "BareMetal/Core/Inc/stm32f1xx_timer.h": {
+    "mtime": 1787458300.7402177,
+    "seen": 1797076391.485909,
+    "ast_hash": "c5109e9e921e16b012baee1e3b7811f8",
+    "semantic_hash": "c5109e9e921e16b012baee1e3b7811f8"
+  },
+  "BareMetal/Core/Inc/stm32f1xx_usart.h": {
+    "mtime": 1787929901.0386326,
+    "seen": 1797076391.4859455,
+    "ast_hash": "db1809b28a9e373ec9a25ba27446ef6c",
+    "semantic_hash": "db1809b28a9e373ec9a25ba27446ef6c"
+  },
+  "BareMetal/Core/Inc/stm32f1xx_utils.h": {
+    "mtime": 1794145109.6855567,
+    "seen": 1797076391.4859838,
+    "ast_hash": "9e3c7806130cffa0577ad40806f32bc0",
+    "semantic_hash": "9e3c7806130cffa0577ad40806f32bc0"
+  },
+  "BareMetal/Core/Inc/stm32f1xx_watchdog.h": {
+    "mtime": 1762568695.3182719,
+    "seen": 1797076391.486022,
+    "ast_hash": "20e2c68abcfdaa25409b4a27f8b65918",
+    "semantic_hash": "20e2c68abcfdaa25409b4a27f8b65918"
+  },
+  "BareMetal/Driver/ADC/Inc/adc.h": {
+    "mtime": 1787726705.5473971,
+    "seen": 1797076391.4860594,
+    "ast_hash": "5fc34df345ed8e932915afe93bcd65d1",
+    "semantic_hash": "5fc34df345ed8e932915afe93bcd65d1"
+  },
+  "BareMetal/Driver/ADC/Src/adc.c": {
+    "mtime": 1787726705.5473971,
+    "seen": 1797076391.486103,
+    "ast_hash": "858f4ff971910dda48d08c0774814a98",
+    "semantic_hash": "858f4ff971910dda48d08c0774814a98"
+  },
+  "BareMetal/Driver/BSP/Inc/bsp.h": {
+    "mtime": 1787755317.2951677,
+    "seen": 1797076391.4861453,
+    "ast_hash": "3a3f8043f4f7a3b8154370fa0d65e22f",
+    "semantic_hash": "3a3f8043f4f7a3b8154370fa0d65e22f"
+  },
+  "BareMetal/Driver/BSP/Inc/bsp_gpio.h": {
+    "mtime": 1794120169.9116244,
+    "seen": 1797076391.4861877,
+    "ast_hash": "26e14274b725d7797d2becc6731eb29e",
+    "semantic_hash": "26e14274b725d7797d2becc6731eb29e"
+  },
+  "BareMetal/Driver/BSP/Inc/bsp_timer.h": {
+    "mtime": 1787755317.2951677,
+    "seen": 1797076391.486231,
+    "ast_hash": "2dceac8c54b7db8a47fa5a06d1ac44d6",
+    "semantic_hash": "2dceac8c54b7db8a47fa5a06d1ac44d6"
+  },
+  "BareMetal/Driver/BSP/Inc/bsp_usart.h": {
+    "mtime": 1787726705.5473971,
+    "seen": 1797076391.4862747,
+    "ast_hash": "ee962d12d8238a8086cbe81c22f06b1b",
+    "semantic_hash": "ee962d12d8238a8086cbe81c22f06b1b"
+  },
+  "BareMetal/Driver/BSP/Src/bsp_gpio.c": {
+    "mtime": 1794120114.215486,
+    "seen": 1797076391.486318,
+    "ast_hash": "223a3800553755ee2d38bba429c66428",
+    "semantic_hash": "223a3800553755ee2d38bba429c66428"
+  },
+  "BareMetal/Driver/BSP/Src/bsp_timer.c": {
+    "mtime": 1787755317.2951677,
+    "seen": 1797076391.4863613,
+    "ast_hash": "131cfb971d3bdd43b667ae602eb78587",
+    "semantic_hash": "131cfb971d3bdd43b667ae602eb78587"
+  },
+  "BareMetal/Driver/BSP/Src/bsp_usart.c": {
+    "mtime": 1787726705.548397,
+    "seen": 1797076391.486404,
+    "ast_hash": "4a69a2dd4e48d722c4e6cebd07ad4c27",
+    "semantic_hash": "4a69a2dd4e48d722c4e6cebd07ad4c27"
+  },
+  "BareMetal/Driver/DMA/Inc/dma.h": {
+    "mtime": 1787726705.548397,
+    "seen": 1797076391.486534,
+    "ast_hash": "b2fe52fd155ad8f9542cfa8e1c2eda41",
+    "semantic_hash": "b2fe52fd155ad8f9542cfa8e1c2eda41"
+  },
+  "BareMetal/Driver/DMA/Inc/dma_low_level.h": {
+    "mtime": 1787726705.548397,
+    "seen": 1797076391.486607,
+    "ast_hash": "6e303f924e64688226c148eceeba1f45",
+    "semantic_hash": "6e303f924e64688226c148eceeba1f45"
+  },
+  "BareMetal/Driver/DMA/Inc/dma_reg_level.h": {
+    "mtime": 1787726705.548397,
+    "seen": 1797076391.4866679,
+    "ast_hash": "93c89ab153b2ad4f1cdf4ed734efd980",
+    "semantic_hash": "93c89ab153b2ad4f1cdf4ed734efd980"
+  },
+  "BareMetal/Driver/DMA/Inc/dma_types.h": {
+    "mtime": 1787726705.549397,
+    "seen": 1797076391.4867232,
+    "ast_hash": "1badf352751489df3639049945dc052b",
+    "semantic_hash": "1badf352751489df3639049945dc052b"
+  },
+  "BareMetal/Driver/DMA/Src/dma.c": {
+    "mtime": 1787726705.549397,
+    "seen": 1797076391.4867773,
+    "ast_hash": "f7a41278d4bd87de033d5c0db472366e",
+    "semantic_hash": "f7a41278d4bd87de033d5c0db472366e"
+  },
+  "BareMetal/Driver/DMA/Src/dma_low_level.c": {
+    "mtime": 1787726705.549397,
+    "seen": 1797076391.486832,
+    "ast_hash": "843e529f7f7e6d1fa8941cdbba05df6f",
+    "semantic_hash": "843e529f7f7e6d1fa8941cdbba05df6f"
+  },
+  "BareMetal/Driver/GPIO/Inc/gpio.h": {
+    "mtime": 1793457795.259724,
+    "seen": 1797076391.4868846,
+    "ast_hash": "bfd3eb0a2a80c3bec28b9b785d744bc2",
+    "semantic_hash": "bfd3eb0a2a80c3bec28b9b785d744bc2"
+  },
+  "BareMetal/Driver/GPIO/Inc/gpio_codec.h": {
+    "mtime": 1787726705.5513968,
+    "seen": 1797076391.4869392,
+    "ast_hash": "0e172887ce3274643cad9be8075b8a28",
+    "semantic_hash": "0e172887ce3274643cad9be8075b8a28"
+  },
+  "BareMetal/Driver/GPIO/Inc/gpio_data_types.h": {
+    "mtime": 1787726705.5513968,
+    "seen": 1797076391.4869933,
+    "ast_hash": "f58322f7ba28f3310ea5fc10ec94f29f",
+    "semantic_hash": "f58322f7ba28f3310ea5fc10ec94f29f"
+  },
+  "BareMetal/Driver/GPIO/Inc/gpio_defines.h": {
+    "mtime": 1794119867.4173553,
+    "seen": 1797076391.487048,
+    "ast_hash": "e3a1dfd40be3ab7e715fd6b0278bde5b",
+    "semantic_hash": "e3a1dfd40be3ab7e715fd6b0278bde5b"
+  },
+  "BareMetal/Driver/GPIO/Inc/gpio_irq.h": {
+    "mtime": 1787726705.5513968,
+    "seen": 1797076391.4871027,
+    "ast_hash": "4d673f52a27d039faf0c491025c25c25",
+    "semantic_hash": "4d673f52a27d039faf0c491025c25c25"
+  },
+  "BareMetal/Driver/GPIO/Inc/gpio_irq_codec.h": {
+    "mtime": 1787726705.552397,
+    "seen": 1797076391.4871619,
+    "ast_hash": "5646f01b44e48ce2e00e05de92b32c3c",
+    "semantic_hash": "5646f01b44e48ce2e00e05de92b32c3c"
+  },
+  "BareMetal/Driver/GPIO/Inc/gpio_irq_ll.h": {
+    "mtime": 1787726705.552397,
+    "seen": 1797076391.4872181,
+    "ast_hash": "df33cb42f1baafffe4d6d13f211e367f",
+    "semantic_hash": "df33cb42f1baafffe4d6d13f211e367f"
+  },
+  "BareMetal/Driver/GPIO/Inc/gpio_ll.h": {
+    "mtime": 1787726705.552397,
+    "seen": 1797076391.487271,
+    "ast_hash": "b684ae7225b511713a5986285bc11248",
+    "semantic_hash": "b684ae7225b511713a5986285bc11248"
+  },
+  "BareMetal/Driver/GPIO/Src/gpio.c": {
+    "mtime": 1787726705.552397,
+    "seen": 1797076391.487324,
+    "ast_hash": "18921a9568cea6b7641c8ab6f64c9f22",
+    "semantic_hash": "18921a9568cea6b7641c8ab6f64c9f22"
+  },
+  "BareMetal/Driver/GPIO/Src/gpio_codec.c": {
+    "mtime": 1787726705.552397,
+    "seen": 1797076391.4873774,
+    "ast_hash": "f1e1f0a5f3467fb66c7112fd58f1ee35",
+    "semantic_hash": "f1e1f0a5f3467fb66c7112fd58f1ee35"
+  },
+  "BareMetal/Driver/GPIO/Src/gpio_irq.c": {
+    "mtime": 1787726705.553397,
+    "seen": 1797076391.48743,
+    "ast_hash": "09721182f913505fef53189f3a6d1249",
+    "semantic_hash": "09721182f913505fef53189f3a6d1249"
+  },
+  "BareMetal/Driver/GPIO/Src/gpio_irq_codec.c": {
+    "mtime": 1787726705.553397,
+    "seen": 1797076391.4875154,
+    "ast_hash": "93aae16e1083e5a9aea3b39a9010c424",
+    "semantic_hash": "93aae16e1083e5a9aea3b39a9010c424"
+  },
+  "BareMetal/Driver/I2C/Inc/i2c.h": {
+    "mtime": 1794206254.688472,
+    "seen": 1797076391.487569,
+    "ast_hash": "e3b3b2c5716f8435afbc688a5e12609f",
+    "semantic_hash": "e3b3b2c5716f8435afbc688a5e12609f"
+  },
+  "BareMetal/Driver/I2C/Inc/i2c_codec.h": {
+    "mtime": 1794193242.7627406,
+    "seen": 1797076391.4876218,
+    "ast_hash": "30c8f73e83f2a7c2ae05d1fe84df3a7f",
+    "semantic_hash": "30c8f73e83f2a7c2ae05d1fe84df3a7f"
+  },
+  "BareMetal/Driver/I2C/Inc/i2c_data_types.h": {
+    "mtime": 1794160117.2760618,
+    "seen": 1797076391.4876733,
+    "ast_hash": "e716af37fc8d5f832255cea67c121f4d",
+    "semantic_hash": "e716af37fc8d5f832255cea67c121f4d"
+  },
+  "BareMetal/Driver/I2C/Inc/i2c_defines.h": {
+    "mtime": 1794193235.2042208,
+    "seen": 1797076391.4877248,
+    "ast_hash": "e9e1b3144bad5a34f2bc7a4edbb51268",
+    "semantic_hash": "e9e1b3144bad5a34f2bc7a4edbb51268"
+  },
+  "BareMetal/Driver/I2C/Inc/i2c_ll.h": {
+    "mtime": 1794145109.6865566,
+    "seen": 1797076391.4877765,
+    "ast_hash": "d36995d2472962c21c87f0254db071f7",
+    "semantic_hash": "d36995d2472962c21c87f0254db071f7"
+  },
+  "BareMetal/Driver/I2C/Src/i2c.c": {
+    "mtime": 1794206023.3814173,
+    "seen": 1797076391.4878266,
+    "ast_hash": "21020b33fc4667afbeb47552a2107c10",
+    "semantic_hash": "21020b33fc4667afbeb47552a2107c10"
+  },
+  "BareMetal/Driver/I2C/Src/i2c_codec.c": {
+    "mtime": 1794193242.7627406,
+    "seen": 1797076391.4878695,
+    "ast_hash": "6a3663a69a77c4939721f07ecc7b42c0",
+    "semantic_hash": "6a3663a69a77c4939721f07ecc7b42c0"
+  },
+  "BareMetal/Driver/NVIC/Inc/nvic.h": {
+    "mtime": 1787726705.5543969,
+    "seen": 1797076391.487911,
+    "ast_hash": "107178b477c21588fe0396e0c6ea36bc",
+    "semantic_hash": "107178b477c21588fe0396e0c6ea36bc"
+  },
+  "BareMetal/Driver/NVIC/Inc/nvic_codec.h": {
+    "mtime": 1787726705.5543969,
+    "seen": 1797076391.4879525,
+    "ast_hash": "1b75ba2bdcf5f6238b017fd4f5eba6bb",
+    "semantic_hash": "1b75ba2bdcf5f6238b017fd4f5eba6bb"
+  },
+  "BareMetal/Driver/NVIC/Inc/nvic_data_types.h": {
+    "mtime": 1787726705.5543969,
+    "seen": 1797076391.487993,
+    "ast_hash": "58477b2f00a945677ba8a29eaffc6e37",
+    "semantic_hash": "58477b2f00a945677ba8a29eaffc6e37"
+  },
+  "BareMetal/Driver/NVIC/Inc/nvic_defines.h": {
+    "mtime": 1787726705.5553968,
+    "seen": 1797076391.4880354,
+    "ast_hash": "11182be4f52bd2efff4502b9d5b8b3cb",
+    "semantic_hash": "11182be4f52bd2efff4502b9d5b8b3cb"
+  },
+  "BareMetal/Driver/NVIC/Inc/nvic_ll.h": {
+    "mtime": 1787726705.5553968,
+    "seen": 1797076391.4880767,
+    "ast_hash": "2d41fe84c3740314bde4f761f3c79c52",
+    "semantic_hash": "2d41fe84c3740314bde4f761f3c79c52"
+  },
+  "BareMetal/Driver/NVIC/Src/nvic.c": {
+    "mtime": 1787726705.5553968,
+    "seen": 1797076391.4881182,
+    "ast_hash": "dd663edfd5150358b42248ab2c5a7c8b",
+    "semantic_hash": "dd663edfd5150358b42248ab2c5a7c8b"
+  },
+  "BareMetal/Driver/NVIC/Src/nvic_codec.c": {
+    "mtime": 1787726705.5563967,
+    "seen": 1797076391.48816,
+    "ast_hash": "a681aee41959883b25fbe8c3ff3e5c40",
+    "semantic_hash": "a681aee41959883b25fbe8c3ff3e5c40"
+  },
+  "BareMetal/Driver/RCC/Inc/rcc.h": {
+    "mtime": 1793549897.8392065,
+    "seen": 1797076391.4882016,
+    "ast_hash": "f80860efd52ebb007651a30131b8134f",
+    "semantic_hash": "f80860efd52ebb007651a30131b8134f"
+  },
+  "BareMetal/Driver/RCC/Inc/rcc_codec.h": {
+    "mtime": 1787726705.5563967,
+    "seen": 1797076391.4882443,
+    "ast_hash": "411100ac4598824c2ad68efcaa5cb717",
+    "semantic_hash": "411100ac4598824c2ad68efcaa5cb717"
+  },
+  "BareMetal/Driver/RCC/Inc/rcc_config.h": {
+    "mtime": 1787726705.5563967,
+    "seen": 1797076391.4882855,
+    "ast_hash": "888825eb27794b87acf2bdb4af7fbfd8",
+    "semantic_hash": "888825eb27794b87acf2bdb4af7fbfd8"
+  },
+  "BareMetal/Driver/RCC/Inc/rcc_data_types.h": {
+    "mtime": 1787726705.5563967,
+    "seen": 1797076391.488326,
+    "ast_hash": "04dac4741a0e79683917774fe6cb3446",
+    "semantic_hash": "04dac4741a0e79683917774fe6cb3446"
+  },
+  "BareMetal/Driver/RCC/Inc/rcc_defines.h": {
+    "mtime": 1787726705.5563967,
+    "seen": 1797076391.4883668,
+    "ast_hash": "85768c960ac5c502def3a068518d9bde",
+    "semantic_hash": "85768c960ac5c502def3a068518d9bde"
+  },
+  "BareMetal/Driver/RCC/Inc/rcc_ll.h": {
+    "mtime": 1787726705.5573967,
+    "seen": 1797076391.488408,
+    "ast_hash": "abb5155428bea306d719a511b247d09d",
+    "semantic_hash": "abb5155428bea306d719a511b247d09d"
+  },
+  "BareMetal/Driver/RCC/Src/rcc.c": {
+    "mtime": 1787726705.5573967,
+    "seen": 1797076391.4884539,
+    "ast_hash": "c9dfc23b52cb814f53dc77395695e5e0",
+    "semantic_hash": "c9dfc23b52cb814f53dc77395695e5e0"
+  },
+  "BareMetal/Driver/RCC/Src/rcc_codec.c": {
+    "mtime": 1787726705.5583968,
+    "seen": 1797076391.4885023,
+    "ast_hash": "19e4c35bd7a4c1aff417e29ace7df507",
+    "semantic_hash": "19e4c35bd7a4c1aff417e29ace7df507"
+  },
+  "BareMetal/Driver/RCC/Src/rcc_ll.c": {
+    "mtime": 1787726705.5583968,
+    "seen": 1797076391.4885473,
+    "ast_hash": "93dad19dfbb63c6b58123240cc873631",
+    "semantic_hash": "93dad19dfbb63c6b58123240cc873631"
+  },
+  "BareMetal/Driver/Ring_Buffer/Inc/ring_buffer.h": {
+    "mtime": 1787458300.754174,
+    "seen": 1797076391.488588,
+    "ast_hash": "f205a581bd07144c3ffed60d90a2edc4",
+    "semantic_hash": "f205a581bd07144c3ffed60d90a2edc4"
+  },
+  "BareMetal/Driver/Ring_Buffer/Inc/ring_buffer_types.h": {
+    "mtime": 1787458300.754174,
+    "seen": 1797076391.4886305,
+    "ast_hash": "b530d10580de7b93794fbd7b57cedfdf",
+    "semantic_hash": "b530d10580de7b93794fbd7b57cedfdf"
+  },
+  "BareMetal/Driver/SSD1306/Inc/ssd1306.h": {
+    "mtime": 1794222984.8515382,
+    "seen": 1797076391.4886715,
+    "ast_hash": "9ac4837ad6a6783a7c6bbdf2bbab7c29",
+    "semantic_hash": "9ac4837ad6a6783a7c6bbdf2bbab7c29"
+  },
+  "BareMetal/Driver/SSD1306/Inc/ssd1306_data_types.h": {
+    "mtime": 1794204816.854944,
+    "seen": 1797076391.488713,
+    "ast_hash": "bc432d1ee97fd8d2136dde594e91f6c1",
+    "semantic_hash": "bc432d1ee97fd8d2136dde594e91f6c1"
+  },
+  "BareMetal/Driver/SSD1306/Inc/ssd1306_defines.h": {
+    "mtime": 1794228584.5163045,
+    "seen": 1797076391.4887543,
+    "ast_hash": "e62bec0a1a1e1c2d5b8c653ab372500f",
+    "semantic_hash": "e62bec0a1a1e1c2d5b8c653ab372500f"
+  },
+  "BareMetal/Driver/SSD1306/Inc/ssd1306_reg_map.h": {
+    "mtime": 1794198378.6614418,
+    "seen": 1797076391.4887953,
+    "ast_hash": "ff54824cca4070d5a6710ee7c7ad043f",
+    "semantic_hash": "ff54824cca4070d5a6710ee7c7ad043f"
+  },
+  "BareMetal/Driver/SSD1306/Src/ssd1306.c": {
+    "mtime": 1794228165.258614,
+    "seen": 1797076391.4888368,
+    "ast_hash": "5156226f42f7e87b674594d8106e75c1",
+    "semantic_hash": "5156226f42f7e87b674594d8106e75c1"
+  },
+  "BareMetal/Driver/SysTick/Inc/systick.h": {
+    "mtime": 1787726705.5583968,
+    "seen": 1797076391.4888804,
+    "ast_hash": "d512f13545595726e917dfab8f6e5c18",
+    "semantic_hash": "d512f13545595726e917dfab8f6e5c18"
+  },
+  "BareMetal/Driver/SysTick/Inc/systick_ll.h": {
+    "mtime": 1787726705.5583968,
+    "seen": 1797076391.4889226,
+    "ast_hash": "8bdee0d5c6ea978190a75d7df55ec11b",
+    "semantic_hash": "8bdee0d5c6ea978190a75d7df55ec11b"
+  },
+  "BareMetal/Driver/SysTick/Src/systick.c": {
+    "mtime": 1787726705.5583968,
+    "seen": 1797076391.4889643,
+    "ast_hash": "0d2e7a780ad39567d05ba983ee189d88",
+    "semantic_hash": "0d2e7a780ad39567d05ba983ee189d88"
+  },
+  "BareMetal/Driver/Timer/Inc/timer.h": {
+    "mtime": 1787755317.2971675,
+    "seen": 1797076391.4890056,
+    "ast_hash": "4e6084c08186d4255ad96f544bca0047",
+    "semantic_hash": "4e6084c08186d4255ad96f544bca0047"
+  },
+  "BareMetal/Driver/Timer/Inc/timer_codec.h": {
+    "mtime": 1787726705.5593967,
+    "seen": 1797076391.4890466,
+    "ast_hash": "6dc094435b11c0bc1085baa15a8f35af",
+    "semantic_hash": "6dc094435b11c0bc1085baa15a8f35af"
+  },
+  "BareMetal/Driver/Timer/Inc/timer_config.h": {
+    "mtime": 1787458300.7581615,
+    "seen": 1797076391.489089,
+    "ast_hash": "b11861ac485c2cac8c1c2c955df49f0f",
+    "semantic_hash": "b11861ac485c2cac8c1c2c955df49f0f"
+  },
+  "BareMetal/Driver/Timer/Inc/timer_data_types.h": {
+    "mtime": 1787755317.2971675,
+    "seen": 1797076391.4891303,
+    "ast_hash": "46211a74c4dd4f873dbb1271d0d76640",
+    "semantic_hash": "46211a74c4dd4f873dbb1271d0d76640"
+  },
+  "BareMetal/Driver/Timer/Inc/timer_defines.h": {
+    "mtime": 1787755317.2971675,
+    "seen": 1797076391.4891703,
+    "ast_hash": "878ee5c28ad08c638c1ac16841ff77ba",
+    "semantic_hash": "878ee5c28ad08c638c1ac16841ff77ba"
+  },
+  "BareMetal/Driver/Timer/Inc/timer_ll.h": {
+    "mtime": 1787726705.5603967,
+    "seen": 1797076391.4892113,
+    "ast_hash": "9f28888be6f5579f4a7a5fdd42845f6b",
+    "semantic_hash": "9f28888be6f5579f4a7a5fdd42845f6b"
+  },
+  "BareMetal/Driver/Timer/Inc/timer_pwm.h": {
+    "mtime": 1787726705.5603967,
+    "seen": 1797076391.4892511,
+    "ast_hash": "80783ce262eb3602bf07d2a335395187",
+    "semantic_hash": "80783ce262eb3602bf07d2a335395187"
+  },
+  "BareMetal/Driver/Timer/Src/timer.c": {
+    "mtime": 1787755317.2971675,
+    "seen": 1797076391.4892914,
+    "ast_hash": "52c6ca5420a4adbc1407faf61e755a98",
+    "semantic_hash": "52c6ca5420a4adbc1407faf61e755a98"
+  },
+  "BareMetal/Driver/Timer/Src/timer_codec.c": {
+    "mtime": 1787755317.2981677,
+    "seen": 1797076391.4893425,
+    "ast_hash": "81218013ac00b8f4284281de255f5ba2",
+    "semantic_hash": "81218013ac00b8f4284281de255f5ba2"
+  },
+  "BareMetal/Driver/Timer/Src/timer_pwm.c": {
+    "mtime": 1787726705.5623965,
+    "seen": 1797076391.489384,
+    "ast_hash": "7884b3c76d9f3af082dbf6cc385a2eb0",
+    "semantic_hash": "7884b3c76d9f3af082dbf6cc385a2eb0"
+  },
+  "BareMetal/Driver/USART/Inc/usart.h": {
+    "mtime": 1787726705.5633967,
+    "seen": 1797076391.4894257,
+    "ast_hash": "c05c24cea710acb86f33f4065b35d0a4",
+    "semantic_hash": "c05c24cea710acb86f33f4065b35d0a4"
+  },
+  "BareMetal/Driver/USART/Inc/usart_codec.h": {
+    "mtime": 1787726705.5633967,
+    "seen": 1797076391.489483,
+    "ast_hash": "2ca4818de778e574316e06b18c40dd93",
+    "semantic_hash": "2ca4818de778e574316e06b18c40dd93"
+  },
+  "BareMetal/Driver/USART/Inc/usart_config.h": {
+    "mtime": 1787726705.5633967,
+    "seen": 1797076391.489532,
+    "ast_hash": "abe2794944837b79756203fe12fa42ef",
+    "semantic_hash": "abe2794944837b79756203fe12fa42ef"
+  },
+  "BareMetal/Driver/USART/Inc/usart_data_types.h": {
+    "mtime": 1787726705.5633967,
+    "seen": 1797076391.4895723,
+    "ast_hash": "c35f9ef973f109318d83c6e4900db91a",
+    "semantic_hash": "c35f9ef973f109318d83c6e4900db91a"
+  },
+  "BareMetal/Driver/USART/Inc/usart_defines.h": {
+    "mtime": 1787726705.5643966,
+    "seen": 1797076391.4896133,
+    "ast_hash": "8800aa7697e2a7fc10aaa3513878c18c",
+    "semantic_hash": "8800aa7697e2a7fc10aaa3513878c18c"
+  },
+  "BareMetal/Driver/USART/Inc/usart_ll.h": {
+    "mtime": 1787726705.5643966,
+    "seen": 1797076391.4896538,
+    "ast_hash": "a18a4c81d60d970694ced11f100a9cf9",
+    "semantic_hash": "a18a4c81d60d970694ced11f100a9cf9"
+  },
+  "BareMetal/Driver/USART/Src/usart.c": {
+    "mtime": 1787726705.5643966,
+    "seen": 1797076391.4896939,
+    "ast_hash": "6f8ec809ec078a07a3951e59b3e143e3",
+    "semantic_hash": "6f8ec809ec078a07a3951e59b3e143e3"
+  },
+  "BareMetal/Driver/USART/Src/usart_codec.c": {
+    "mtime": 1787726705.5643966,
+    "seen": 1797076391.4897342,
+    "ast_hash": "538714ed70f8a28b6862f3ae92848cb0",
+    "semantic_hash": "538714ed70f8a28b6862f3ae92848cb0"
+  },
+  "compile_commands.json": {
+    "mtime": 1793551006.4827147,
+    "seen": 1797076391.4897738,
+    "ast_hash": "52804b74543b22ba82d14add3ae84451",
+    "semantic_hash": "52804b74543b22ba82d14add3ae84451",
+    "ast_empty": true
+  },
+  "regenerate_compile_commands.sh": {
+    "mtime": 1793551014.2405994,
+    "seen": 1797076391.489776,
+    "ast_hash": "17d076f4443d3f1da6e5f8491e470e36",
+    "semantic_hash": "17d076f4443d3f1da6e5f8491e470e36"
+  }
+}

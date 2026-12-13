@@ -2,12 +2,84 @@
 
 This repository is a learning-focused bare-metal codebase for the STM32F103C8T6
 Blue Pill board. The goal is to understand the MCU at register level while
-gradually shaping the drivers into a modular, layered architecture that can be
-maintained and extended without mixing hardware register details with public
+building modular, MISRA C-oriented embedded drivers that can be maintained,
+audited, and extended without mixing hardware register details with public
 driver policy.
 
-The current normalization work is focused on defining a reusable driver
-architecture that each peripheral module can follow consistently.
+The codebase is being refactored incrementally. This README is a living
+document and will be updated as modules are implemented and the architecture is
+refined.
+
+## Intent
+
+- Build modular STM32 drivers under `BareMetal/`, keeping source code organized
+  behind a stable directory boundary.
+- Make `BareMetal/Core` the MCU-specific portability layer (register maps, base
+  addresses, startup/linker support, device constants, and shared low-level
+  utilities) so that switching to another STM32 series (for example, STM32F4)
+  can be done by adapting Core/MCU-specific layers without changing application
+  logic or application-facing source structure.
+- Keep `BareMetal/Driver` reusable and peripheral-focused, built above Core.
+- Keep `Projects` as application examples that consume public driver APIs and
+  selected CMake components, not driver internals.
+- Move the codebase toward MISRA C-compliant Embedded C practices in a
+  controlled, module-by-module way.
+
+## Coding Rules
+
+`AGENTS.md` is the repository-wide coding-preference and planning authority.
+Before any code or documentation change, read and follow
+[`AGENTS.md`](./AGENTS.md).
+
+Current baseline decisions for this refactor:
+
+- Use enums for configuration/selector vocabulary where the driver API expresses
+  a typed choice.
+- Continue using macros for register bit-fields, masks, and register-field
+  definitions, as the current MISRA C-compliant approach for this codebase.
+- Keep raw MCU/register details in Core; do not leak register-level details
+  into application code.
+- Always use [`graphify-out/`](./graphify-out/) (for example `graph.json` and
+  `manifest.json`) to understand function/module dependencies before planning or
+  refactoring changes across the codebase.
+- Follow the Driver -> Codec -> LL planning and audit method in
+  `AGENTS.md` (Part 2) when planning, extending, or auditing a peripheral
+  driver stack.
+- Follow the Doxygen/source-formatting/naming rules in `AGENTS.md` (Part 1)
+  when modifying code or performing a documentation pass.
+
+- **Allman brace style** applies to macro definitions too — including
+ `do { ... } while (0)` patterns. Example: `UTILS_REG_WRITE_IF_CHANGED` uses
+  opening `{` on its own line after `do`, closing `}` before `while (0)`, with
+  indented body. This mirrors the function definition brace rule in
+  `AGENTS.md` Section 3.1 and ensures consistent readability across the codebase.
+
+## Register Access Model
+
+This refactor establishes a two-path register access model (recorded in
+`AGENTS.md` Section 4.2) that must be respected in all future driver development:
+
+- **Macro path** `UTILS_REG_*` — zero-overhead direct MMIO, no status return.
+  Macros: `UTILS_REG_READ`, `UTILS_REG_WRITE`, `UTILS_REG_SET`, `UTILS_REG_CLEAR`,
+  `UTILS_REG_TOGGLE`, `UTILS_REG_MODIFY`, `UTILS_REG_REG`, `UTILS_REG_FIELD_*`,
+  `UTILS_REG_WRITE_IF_CHANGED`. These perform volatile register access without
+  error reporting; callers guarantee valid peripheral pointers.
+
+- **Inline-image path** `UTILS_Reg*` — pure `reg`-stage transformation, no MMIO,
+  used by the Codec layer for multi-field composition before a single dirty write.
+  Functions: `UTILS_RegStageField`, `UTILS_RegExtractFieldValue`, `UTILS_RegStageFieldValue`
+  (these were eliminated in this refactor; their place is taken by the macro path).
+
+- **MMIO never returns status** — all `driver_status_t`-returning MMIO wrappers
+  (`RegOps_Read`, `RegOps_Write`, `RegOps_WriteIfChanged`, `RegOps_Set`,
+  `RegOps_Clear`, `RegOps_Toggle`, `RegOps_WriteMasked`) have been eliminated
+  from the codebase. Call sites have been updated to use `UTILS_REG_*` macros
+  (direct assignment) or `UTILS_REG_WRITE_IF_CHANGED` (compare-and-write).
+
+- **Naming convention** (per `AGENTS.md` Section 2.0): all typedefs, functions,
+  and macros must carry an ownership prefix from their defining header/module.
+  `stm32f1xx_utils.h` symbols use `UTILS_` / `UTILS_REG_*` prefix. ABI-fixed
+  names (reset handlers, `main`, syscall hooks) are explicitly exempt.
 
 ## Scope
 
@@ -64,6 +136,8 @@ in [`CMAKE_ARCHITECTURE.md`](./CMAKE_ARCHITECTURE.md).
 │   ├── Timer
 │   └── USART
 ├── Reference_Docs
+├── graphify-out
+├── AGENTS.md
 ├── ARCHITECTURE.md
 ├── CMAKE_ARCHITECTURE.md
 ├── Doxyfile

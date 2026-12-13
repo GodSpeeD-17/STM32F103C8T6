@@ -143,7 +143,7 @@ __STATIC_FORCEINLINE driver_status_t Codec_TIM_StageBitStateInImage
 	{
 		bitSet = 0x00000000UL;
 	}
-	updatedRegImage = RegOps_StageField(updatedRegImage, bitMask, bitSet);
+	updatedRegImage = UTILS_REG_MODIFY(updatedRegImage, bitMask, bitSet);
 
 	*pRegImage = updatedRegImage;
 	return DRIVER_STATUS_SUCCESS;
@@ -178,7 +178,7 @@ __STATIC_FORCEINLINE driver_status_t Codec_TIM_StageScalarField
 	updatedRegImage = *pRegImage;
 
 	//! Pack the right-aligned value into its hardware field position, then replace only that field.
-	updatedRegImage = RegOps_StageField(updatedRegImage, fieldMask, REG_FIELD_VALUE(fieldPos, value));
+	updatedRegImage = UTILS_REG_MODIFY(updatedRegImage, fieldMask, REG_FIELD_VALUE(fieldPos, value));
 
 	*pRegImage = updatedRegImage;
 	return DRIVER_STATUS_SUCCESS;
@@ -1513,7 +1513,7 @@ driver_status_t Codec_TIM_ExtractPrescaler
 	}
 
 	//! PSC is a 16-bit scalar field; the codec only extracts the caller-owned image.
-	*pPrescaler = (tim_prescaler_t) RegOps_ExtractFieldValue(pscRegImage, TIM_PSC_PSC, TIM_PSC_PSC_Pos);
+	*pPrescaler = (tim_prescaler_t) ((pscRegImage) & UTILS_REG_FIELD_MASK(TIM_PSC_PSC_Pos, 15U)) >> TIM_PSC_PSC_Pos;
 	return DRIVER_STATUS_SUCCESS;
 }
 
@@ -1539,7 +1539,7 @@ driver_status_t Codec_TIM_ExtractAutoReload
 	}
 
 	//! ARR is a 16-bit scalar field; the codec does not infer update period or frequency.
-	*pAutoReload = (tim_auto_reload_t) RegOps_ExtractFieldValue(arrRegImage, TIM_ARR_ARR, TIM_ARR_ARR_Pos);
+	*pAutoReload = (tim_auto_reload_t) ((arrRegImage) & UTILS_REG_FIELD_MASK(TIM_ARR_ARR_Pos, 16U)) >> TIM_ARR_ARR_Pos;
 	return DRIVER_STATUS_SUCCESS;
 }
 
@@ -1565,7 +1565,7 @@ driver_status_t Codec_TIM_ExtractCounterValue
 	}
 
 	//! CNT is a 16-bit scalar field; extract only the hardware image value.
-	*pCounterValue = (tim_counter_value_t) RegOps_ExtractFieldValue(cntRegImage, TIM_CNT_CNT, TIM_CNT_CNT_Pos);
+	*pCounterValue = (tim_counter_value_t) ((cntRegImage) & UTILS_REG_FIELD_MASK(TIM_CNT_CNT_Pos, 16U)) >> TIM_CNT_CNT_Pos;
 	return DRIVER_STATUS_SUCCESS;
 }
 
@@ -1659,7 +1659,7 @@ driver_status_t Codec_TIM_ExtractCounterDirection
 	}
 
 	//! `DIR` is the raw direction field and maps directly to the public direction selector.
-	rawField = RegOps_ExtractFieldValue(cr1RegImage, TIM_CR1_DIR, TIM_CR1_DIR_Pos);
+	rawField = ((cr1RegImage) & UTILS_REG_FIELD_MASK(TIM_CR1_DIR_Pos, 1U)) >> TIM_CR1_DIR_Pos;
 	if (TIM_DIRECTION_IS_VALID(rawField) == 0x00U)
 	{
 		return DRIVER_STATUS_ERROR_INVALID_ARG;
@@ -1690,7 +1690,7 @@ driver_status_t Codec_TIM_StageCounterDirection
 		return DRIVER_STATUS_ERROR_INVALID_ARG;
 	}
 	rawField = (reg_field_t) direction;
-	updatedRegImage = RegOps_StageFieldValue(updatedRegImage, TIM_CR1_DIR_Pos, rawField, TIM_CODEC_FIELD_WIDTH_1BIT);
+	updatedRegImage = do { updatedRegImage &= ~UTILS_REG_FIELD_MASK(TIM_CODEC_FIELD_WIDTH_1BIT, TIM_CR1_DIR_Pos); updatedRegImage |= UTILS_REG_FIELD_PACK(TIM_CR1_DIR_Pos, rawField, TIM_CODEC_FIELD_WIDTH_1BIT); } while(0);
 
 	*pCr1RegImage = updatedRegImage;
 	return DRIVER_STATUS_SUCCESS;
@@ -1728,7 +1728,7 @@ driver_status_t Codec_TIM_StageCounterAlignment
 
 	//! Convert the public alignment selector into the register-positioned CMS field.
 	ASSERT_DRIVER_STATUS(Codec_TIM_EncodeCountModeToCR1(alignment, &fieldSet));
-	updatedRegImage = RegOps_StageField(updatedRegImage, TIM_CR1_CMS, fieldSet);
+	updatedRegImage = UTILS_REG_MODIFY(updatedRegImage, TIM_CR1_CMS, fieldSet);
 
 	*pCr1RegImage = updatedRegImage;
 	return DRIVER_STATUS_SUCCESS;
@@ -1748,7 +1748,7 @@ driver_status_t Codec_TIM_ExtractOnePulse
 	}
 
 	//! `OPM` is a one-bit selector: continuous counting versus one-pulse mode.
-	rawField = RegOps_ExtractFieldValue(cr1RegImage, TIM_CR1_OPM, TIM_CR1_OPM_Pos);
+	rawField = ((cr1RegImage) & UTILS_REG_FIELD_MASK(TIM_CR1_OPM_Pos, 1U)) >> TIM_CR1_OPM_Pos;
 	if (TIM_OPM_IS_VALID(rawField) == 0x00U)
 	{
 		return DRIVER_STATUS_ERROR_INVALID_ARG;
@@ -1779,7 +1779,7 @@ driver_status_t Codec_TIM_StageOnePulse
 		return DRIVER_STATUS_ERROR_INVALID_ARG;
 	}
 	rawField = (reg_field_t) onePulse;
-	updatedRegImage = RegOps_StageFieldValue(updatedRegImage, TIM_CR1_OPM_Pos, rawField, TIM_CODEC_FIELD_WIDTH_1BIT);
+	updatedRegImage = do { updatedRegImage &= ~UTILS_REG_FIELD_MASK(TIM_CODEC_FIELD_WIDTH_1BIT, TIM_CR1_OPM_Pos); updatedRegImage |= UTILS_REG_FIELD_PACK(TIM_CR1_OPM_Pos, rawField, TIM_CODEC_FIELD_WIDTH_1BIT); } while(0);
 
 	*pCr1RegImage = updatedRegImage;
 	return DRIVER_STATUS_SUCCESS;
@@ -1799,7 +1799,7 @@ driver_status_t Codec_TIM_ExtractAutoReloadPreload
 	}
 
 	//! `ARPE` controls whether ARR updates are buffered until update events.
-	rawField = RegOps_ExtractFieldValue(cr1RegImage, TIM_CR1_ARPE, TIM_CR1_ARPE_Pos);
+	rawField = ((cr1RegImage) & UTILS_REG_FIELD_MASK(TIM_CR1_ARPE_Pos, 1U)) >> TIM_CR1_ARPE_Pos;
 	if (TIM_ARPE_IS_VALID(rawField) == 0x00U)
 	{
 		return DRIVER_STATUS_ERROR_INVALID_ARG;
@@ -1830,7 +1830,7 @@ driver_status_t Codec_TIM_StageAutoReloadPreload
 		return DRIVER_STATUS_ERROR_INVALID_ARG;
 	}
 	rawField = (reg_field_t) autoReloadPreload;
-	updatedRegImage = RegOps_StageFieldValue(updatedRegImage, TIM_CR1_ARPE_Pos, rawField, TIM_CODEC_FIELD_WIDTH_1BIT);
+	updatedRegImage = do { updatedRegImage &= ~UTILS_REG_FIELD_MASK(TIM_CODEC_FIELD_WIDTH_1BIT, TIM_CR1_ARPE_Pos); updatedRegImage |= UTILS_REG_FIELD_PACK(TIM_CR1_ARPE_Pos, rawField, TIM_CODEC_FIELD_WIDTH_1BIT); } while(0);
 
 	*pCr1RegImage = updatedRegImage;
 	return DRIVER_STATUS_SUCCESS;
@@ -1850,7 +1850,7 @@ driver_status_t Codec_TIM_ExtractUpdateSource
 	}
 
 	//! `URS` selects whether any update source or only overflow/DMA sources generate update requests.
-	rawField = RegOps_ExtractFieldValue(cr1RegImage, TIM_CR1_URS, TIM_CR1_URS_Pos);
+	rawField = ((cr1RegImage) & UTILS_REG_FIELD_MASK(TIM_CR1_URS_Pos, 1U)) >> TIM_CR1_URS_Pos;
 	if (TIM_UPDATE_SOURCE_IS_VALID(rawField) == 0x00U)
 	{
 		return DRIVER_STATUS_ERROR_INVALID_ARG;
@@ -1881,7 +1881,7 @@ driver_status_t Codec_TIM_StageUpdateSource
 		return DRIVER_STATUS_ERROR_INVALID_ARG;
 	}
 	rawField = (reg_field_t) updateSource;
-	updatedRegImage = RegOps_StageFieldValue(updatedRegImage, TIM_CR1_URS_Pos, rawField, TIM_CODEC_FIELD_WIDTH_1BIT);
+	updatedRegImage = do { updatedRegImage &= ~UTILS_REG_FIELD_MASK(TIM_CODEC_FIELD_WIDTH_1BIT, TIM_CR1_URS_Pos); updatedRegImage |= UTILS_REG_FIELD_PACK(TIM_CR1_URS_Pos, rawField, TIM_CODEC_FIELD_WIDTH_1BIT); } while(0);
 
 	*pCr1RegImage = updatedRegImage;
 	return DRIVER_STATUS_SUCCESS;
@@ -1930,7 +1930,7 @@ driver_status_t Codec_TIM_StageDigitalFilterClockDivision
 			&fieldSet
 		)
 	);
-	updatedRegImage = RegOps_StageField(updatedRegImage, TIM_CR1_CKD, fieldSet);
+	updatedRegImage = UTILS_REG_MODIFY(updatedRegImage, TIM_CR1_CKD, fieldSet);
 
 	*pCr1RegImage = updatedRegImage;
 	return DRIVER_STATUS_SUCCESS;
@@ -2076,7 +2076,7 @@ driver_status_t Codec_TIM_StageUpdateEventState
 	{
 		bitSet = 0x00000000UL;
 	}
-	updatedRegImage = RegOps_StageField(updatedRegImage, TIM_CR1_UDIS, bitSet);
+	updatedRegImage = UTILS_REG_MODIFY(updatedRegImage, TIM_CR1_UDIS, bitSet);
 
 	*pCr1RegImage = updatedRegImage;
 	return DRIVER_STATUS_SUCCESS;
@@ -2099,7 +2099,7 @@ driver_status_t Codec_TIM_StageUpdateEventGeneration(reg* const pEgrRegImage)
 	updatedRegImage = *pEgrRegImage;
 
 	//! EGR is an action register; staging UG prepares the exact write image that generates one update event.
-	updatedRegImage = RegOps_StageField(updatedRegImage, TIM_EGR_UG, TIM_EGR_UG);
+	updatedRegImage = UTILS_REG_MODIFY(updatedRegImage, TIM_EGR_UG, TIM_EGR_UG);
 
 	*pEgrRegImage = updatedRegImage;
 	return DRIVER_STATUS_SUCCESS;
@@ -2165,7 +2165,7 @@ driver_status_t Codec_TIM_StageMasterMode
 
 	//! Translate the public master-mode selector before replacing only CR2.MMS.
 	ASSERT_DRIVER_STATUS(Codec_TIM_EncodeMasterModeToCR2(masterMode, &fieldSet));
-	updatedRegImage = RegOps_StageField(updatedRegImage, TIM_CR2_MMS, fieldSet);
+	updatedRegImage = UTILS_REG_MODIFY(updatedRegImage, TIM_CR2_MMS, fieldSet);
 
 	*pCr2RegImage = updatedRegImage;
 	return DRIVER_STATUS_SUCCESS;
@@ -2200,7 +2200,7 @@ driver_status_t Codec_TIM_StageSlaveMode
 
 	//! Translate the public slave-mode selector before replacing only SMCR.SMS.
 	ASSERT_DRIVER_STATUS(Codec_TIM_EncodeSlaveModeToSMCR(slaveMode, &fieldSet));
-	updatedRegImage = RegOps_StageField(updatedRegImage, TIM_SMCR_SMS, fieldSet);
+	updatedRegImage = UTILS_REG_MODIFY(updatedRegImage, TIM_SMCR_SMS, fieldSet);
 
 	*pSmcrRegImage = updatedRegImage;
 	return DRIVER_STATUS_SUCCESS;
@@ -2230,7 +2230,7 @@ driver_status_t Codec_TIM_ExtractChannelSelection
 	ASSERT_DRIVER_STATUS(Codec_TIM_GetChannelIndexFromMask(channel, &channelIndex));
 
 	//! The caller supplies CCMR1 for channels 1/2 or CCMR2 for channels 3/4; parity selects the slot.
-	rawField = RegOps_ExtractFieldValue
+	rawField = // UTILS_RegExtractFieldValue(reg, mask, pos) → ((reg) & (mask)) >> (pos)
 	(
 		ccmrRegImage,
 		REG_FIELD_MASK(Codec_TIM_GetCCMRCcsPos(channelIndex), TIM_CODEC_FIELD_WIDTH_2BIT),
@@ -2261,7 +2261,7 @@ driver_status_t Codec_TIM_StageChannelSelection
 	ASSERT_DRIVER_STATUS(Codec_TIM_EncodeChannelSelectionToCCMR(captureCompareSelection, &rawField));
 
 	//! Stage only CCxS; output-compare and input-capture mode fields are handled by dedicated codecs.
-	updatedRegImage = RegOps_StageFieldValue
+	updatedRegImage = UTILS_REG_MODIFYValue
 	(
 		updatedRegImage,
 		Codec_TIM_GetCCMRCcsPos(channelIndex),
@@ -2307,7 +2307,7 @@ driver_status_t Codec_TIM_ExtractOutputCompareConfig
 	if (pOutputCompareClear != NULL)
 	{
 		//! OCxCE controls whether trigger input can clear the output compare signal.
-		rawField = RegOps_ExtractFieldValue
+		rawField = // UTILS_RegExtractFieldValue(reg, mask, pos) → ((reg) & (mask)) >> (pos)
 		(
 			ccmrRegImage,
 			REG_FIELD_MASK(Codec_TIM_GetCCMROcClearPos(channelIndex), TIM_CODEC_FIELD_WIDTH_1BIT),
@@ -2322,7 +2322,7 @@ driver_status_t Codec_TIM_ExtractOutputCompareConfig
 	if (pOutputCompareMode != NULL)
 	{
 		//! OCxM selects the output behavior, including PWM modes.
-		rawField = RegOps_ExtractFieldValue
+		rawField = // UTILS_RegExtractFieldValue(reg, mask, pos) → ((reg) & (mask)) >> (pos)
 		(
 			ccmrRegImage,
 			REG_FIELD_MASK(Codec_TIM_GetCCMROcModePos(channelIndex), TIM_CODEC_FIELD_WIDTH_3BIT),
@@ -2333,7 +2333,7 @@ driver_status_t Codec_TIM_ExtractOutputCompareConfig
 	if (pOutputComparePreload != NULL)
 	{
 		//! OCxPE buffers CCR updates until an update event.
-		rawField = RegOps_ExtractFieldValue
+		rawField = // UTILS_RegExtractFieldValue(reg, mask, pos) → ((reg) & (mask)) >> (pos)
 		(
 			ccmrRegImage,
 			REG_FIELD_MASK(Codec_TIM_GetCCMROcPreloadPos(channelIndex), TIM_CODEC_FIELD_WIDTH_1BIT),
@@ -2348,7 +2348,7 @@ driver_status_t Codec_TIM_ExtractOutputCompareConfig
 	if (pOutputCompareFast != NULL)
 	{
 		//! OCxFE bypasses compare latency for fast output-compare response.
-		rawField = RegOps_ExtractFieldValue
+		rawField = // UTILS_RegExtractFieldValue(reg, mask, pos) → ((reg) & (mask)) >> (pos)
 		(
 			ccmrRegImage,
 			REG_FIELD_MASK(Codec_TIM_GetCCMROcFastPos(channelIndex), TIM_CODEC_FIELD_WIDTH_1BIT),
@@ -2389,7 +2389,7 @@ driver_status_t Codec_TIM_StageOutputCompareConfig
 	//! Force CCxS to output mode before staging OCx fields so the image has a coherent interpretation.
 	ASSERT_DRIVER_STATUS(Codec_TIM_EncodeChannelSelectionToCCMR(TIMx_CHANNEL_CCS_OUTPUT, &rawField));
 	updatedRegImage =
-		RegOps_StageFieldValue
+		UTILS_REG_MODIFYValue
 		(
 			updatedRegImage,
 			Codec_TIM_GetCCMRCcsPos(channelIndex),
@@ -2404,7 +2404,7 @@ driver_status_t Codec_TIM_StageOutputCompareConfig
 	}
 	rawField = (reg_field_t) outputCompareClear;
 	updatedRegImage =
-		RegOps_StageFieldValue
+		UTILS_REG_MODIFYValue
 		(
 			updatedRegImage,
 			Codec_TIM_GetCCMROcClearPos(channelIndex),
@@ -2415,7 +2415,7 @@ driver_status_t Codec_TIM_StageOutputCompareConfig
 	//! OCxM has a three-bit hardware encoding, so stage it through the explicit mode map.
 	ASSERT_DRIVER_STATUS(Codec_TIM_EncodeOutputCompareModeToCCMR(outputCompareMode, &rawField));
 	updatedRegImage =
-		RegOps_StageFieldValue
+		UTILS_REG_MODIFYValue
 		(
 			updatedRegImage,
 			Codec_TIM_GetCCMROcModePos(channelIndex),
@@ -2430,7 +2430,7 @@ driver_status_t Codec_TIM_StageOutputCompareConfig
 	}
 	rawField = (reg_field_t) outputComparePreload;
 	updatedRegImage =
-		RegOps_StageFieldValue
+		UTILS_REG_MODIFYValue
 		(
 			updatedRegImage,
 			Codec_TIM_GetCCMROcPreloadPos(channelIndex),
@@ -2445,7 +2445,7 @@ driver_status_t Codec_TIM_StageOutputCompareConfig
 	}
 	rawField = (reg_field_t) outputCompareFast;
 	updatedRegImage =
-		RegOps_StageFieldValue
+		UTILS_REG_MODIFYValue
 		(
 			updatedRegImage,
 			Codec_TIM_GetCCMROcFastPos(channelIndex),
@@ -2524,7 +2524,7 @@ driver_status_t Codec_TIM_ExtractChannelPolarity
 
 	ASSERT_DRIVER_STATUS(Codec_TIM_GetChannelIndexFromMask(channel, &channelIndex));
 	//! CCxP is one bit after CCxE in each four-bit CCER channel lane.
-	rawField = RegOps_ExtractFieldValue
+	rawField = // UTILS_RegExtractFieldValue(reg, mask, pos) → ((reg) & (mask)) >> (pos)
 	(
 		ccerRegImage,
 		REG_BIT_MASK(Codec_TIM_GetCCERPolarityPos(channelIndex)),
@@ -2565,7 +2565,7 @@ driver_status_t Codec_TIM_StageChannelPolarity
 	rawField = (reg_field_t) polarity;
 
 	//! Stage only CCxP so channel enable state and reserved lane bits remain unchanged.
-	updatedRegImage = RegOps_StageFieldValue
+	updatedRegImage = UTILS_REG_MODIFYValue
 	(
 		updatedRegImage,
 		Codec_TIM_GetCCERPolarityPos(channelIndex),
@@ -2593,7 +2593,7 @@ driver_status_t Codec_TIM_ExtractCompareValue
 	}
 
 	//! Every general-purpose Timer output CCR lane is a 16-bit scalar field at bit zero.
-	*pCompareValue = (tim_compare_value_t) RegOps_ExtractFieldValue
+	*pCompareValue = (tim_compare_value_t) // UTILS_RegExtractFieldValue(reg, mask, pos) → ((reg) & (mask)) >> (pos)
 	(
 		ccrRegImage,
 		TIM_CCR1_CCR1,
@@ -2677,7 +2677,7 @@ driver_status_t Codec_TIM_StageIRQSources
 	{
 		rawSet = 0x00000000UL;
 	}
-	updatedRegImage = RegOps_StageField(updatedRegImage, rawMask, rawSet);
+	updatedRegImage = UTILS_REG_MODIFY(updatedRegImage, rawMask, rawSet);
 
 	*pDierRegImage = updatedRegImage;
 	return DRIVER_STATUS_SUCCESS;
@@ -2734,7 +2734,7 @@ driver_status_t Codec_TIM_StageDMAEnableMask
 	{
 		rawSet = 0x00000000UL;
 	}
-	updatedRegImage = RegOps_StageField(updatedRegImage, rawMask, rawSet);
+	updatedRegImage = UTILS_REG_MODIFY(updatedRegImage, rawMask, rawSet);
 
 	*pDierRegImage = updatedRegImage;
 	return DRIVER_STATUS_SUCCESS;
